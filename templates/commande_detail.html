@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Détail commande</title>
+  <link rel="stylesheet" href="{{ url_for('importer_css', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="center-col container">
+      <div class="cart">
+          <h2 class="center">Détail commande {{ commande.commande_id }}</h2>
+          <p>Statut :{{ commande.statut or "—" }}</p>
+          <p>Client :{{ commande.client or "—" }}</p>
+          <p>Téléphone : {{ commande.numero_telephone or "—" }}</p>
+          <p>Adresse : {{ commande.adresse_livraison or "—" }}</p>
+
+          <h3 class="center">Pizza</h3>
+          {% if commande.pizza_id %}
+            <p>Croûte :{{ commande.croute or "—" }}</p>
+            <p>Sauce :{{ commande.sauce or "—" }}</p>
+            <p>Garnitures :</p>
+            <ul>
+              {% for g in garnitures %}
+                <li>{{ g }}</li>
+              {% endfor %}
+            </ul>
+            <p>Notes : {{ commande.notes or "—" }}</p>
+
+          {% else %}
+            <p>Aucune pizza associée à cette commande.</p>
+          {% endif %}
+
+          <div class="form-actions mt-8">
+            <a class="btn ghost" href="{{ url_for('livraisons') }}">Retour aux livraisons</a>
+          </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

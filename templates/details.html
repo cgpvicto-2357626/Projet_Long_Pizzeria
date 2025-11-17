@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Résumé de la commande</title>
+  <link rel="stylesheet" href="{{ url_for('importer_css', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="center-col container">
+      <div class="cart">
+        <h2 class="center">Résumé de votre commande</h2>
+
+        <p>Nom : {{ nom }}</p>
+        <p>Téléphone : {{ numero_telephone }}</p>
+        <p>Adresse : {{ adresse }}</p>
+        <p>Croûte : {{ croute.nom }}</p>
+        <p>Sauce : {{ sauce.nom }}</p>
+
+        <p>Garnitures :</p>
+        <ul>
+          {% if garnitures %}
+            {% for g in garnitures %}
+              <li>{{ g.nom }}</li>
+            {% endfor %}
+          {% else %}
+            <li>Aucune</li>
+          {% endif %}
+        </ul>
+
+        <p><strong>Notes :</strong> {{ notes or "—" }}</p>
+
+        <form method="POST" action="{{ url_for('confirmer') }}">
+          <input type="hidden" name="nom" value="{{ nom }}">
+          <input type="hidden" name="numero_telephone" value="{{ numero_telephone }}">
+          <input type="hidden" name="adresse" value="{{ adresse }}">
+          <input type="hidden" name="croute" value="{{ croute.id }}">
+          <input type="hidden" name="sauce" value="{{ sauce.id }}">
+          <input type="hidden" name="notes" value="{{ notes }}">
+          {% for gid in garnitures_ids %}
+            <input type="hidden" name="garnitures_ids" value="{{ gid }}">
+          {% endfor %}
+
+          <div class="form-actions mt-8">
+            <button class="btn" type="submit">Confirmer la commande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

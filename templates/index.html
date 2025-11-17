@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="{{ url_for('importer_css', filename='styles.css') }}">
+</head>
+<body id="accueil">
+    <a class="livreur" href="{{ url_for('livraisons') }}">📦 Mode Livreur</a>
+    <a class="client" href="{{ url_for('commander') }}">😊 Mode Client</a>
+</body>
+</html>

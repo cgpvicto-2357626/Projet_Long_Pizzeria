@@ -1,0 +1,434 @@
+/* css amélioreé par chatGPT */
+/* =======================
+   VARIABLES GLOBALES
+======================= */
+:root {
+  --bg: #f5f8ff;
+  --card: #ffffff;
+  --muted: #f2f4f8;
+  --accent: #2563eb;
+  --accent-dark: #1e40af;
+  --text: #1f2937;
+  --text-muted: #4b5563;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  --transition: 200ms ease;
+}
+
+/* =======================
+   BASE / RESET
+======================= */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 500;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  line-height: 1.6;
+}
+
+/* =======================
+   CONTAINERS
+======================= */
+main,
+.container {
+  width: 100%;
+  max-width: 960px;
+  padding: 0 16px;
+  margin: 0 auto;
+}
+
+/* =======================
+   TITRES
+======================= */
+h1 {
+  text-align: center;
+  margin: 12px 0 20px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+h2,
+h3 {
+  font-weight: 600;
+  color: var(--text);
+}
+@media (min-width: 600px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* =======================
+   CARTES ET FORMULAIRES
+======================= */
+.cart,
+form.card {
+  background: var(--card);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin: 16px auto;
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: appearUp 260ms ease both;
+}
+
+@media (hover: hover) {
+  .cart:hover,
+  form.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* =======================
+   FORMULAIRES
+======================= */
+label {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font-size: 0.95rem;
+  transition: box-shadow var(--transition), transform var(--transition),
+    border-color var(--transition);
+    
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+}
+
+/* checkbox list */
+.checkbox-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-weight: normal;
+}
+
+/* =======================
+   BOUTONS
+======================= */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-dark);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-dark);
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+.btn-danger {
+  background: #dc2626;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+/* actions */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 16px;
+}
+@media (max-width: 600px) {
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+/* =======================
+   TABLES
+======================= */
+.table-card {
+  width: 100%;
+  margin: 12px auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--card);
+  animation: appearUp 260ms ease both;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+}
+th {
+  background: var(--muted);
+  font-weight: 700;
+  color: var(--text);
+}
+tr:nth-child(even) {
+  background: #fafafa;
+}
+tr:hover {
+  background: #f0f6ff;
+  transition: background var(--transition);
+}
+.table-action {
+  display: flex;
+  gap: 8px;
+}
+
+/* =======================
+   UTILITAIRES
+======================= */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+input[type="checkbox"] {
+  transform: scale(1.05);
+  margin-right: 6px;
+}
+
+/* animation */
+@keyframes appearUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* responsive padding */
+@media (max-width: 520px) {
+  .cart,
+  form.card {
+    padding: 16px;
+  }
+  th,
+  td {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* spacing utilities */
+.mt-8 {
+  margin-top: 8px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+
+/* =====================
+   FORMULAIRE PIZZA 🍕
+===================== */
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+form.card.small {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  max-width: 540px;
+  margin: 0 auto;
+  animation: appearUp 0.3s ease both;
+}
+
+form.card.small h2 {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--accent-dark);
+  border-left: 4px solid var(--accent);
+  padding-left: 8px;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 22px 0;
+}
+
+.checkbox-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px 12px;
+  margin: 10px 0 20px;
+}
+
+.checkbox-list label {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.checkbox-list label:hover {
+  background: #eef2ff;
+  border-color: var(--accent);
+}
+.checkbox-list input {
+  margin-right: 6px;
+  transform: scale(1.1);
+}
+
+/* Textarea placeholder */
+textarea::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Actions */
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+/********************
+style pour l'index
+********************/
+#accueil {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  font-family: Arial, sans-serif;
+}
+
+/* Les deux moitiés */
+#accueil .livreur,
+#accueil .client {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Couleur du bouton Livreur */
+#accueil .livreur {
+  background-color: #0033ff;
+  color: white;
+}
+
+#accueil .livreur:hover {
+  background-color: #001b80;
+  transform: scale(1.02);
+}
+
+/* Couleur du bouton Client */
+#accueil .client {
+  background-color: #ffeb00;
+  color: black;
+}
+
+#accueil .client:hover {
+  background-color: #ffd700;
+  transform: scale(1.02);
+}
+
+/* Sur mobile : vertical */
+@media (max-width: 768px) {
+  body #accueil {
+    flex-direction: column;
+  }
+  #accueil .livreur,
+  #accueil .client {
+    height: 50vh;
+    width: 100%;
+    font-size: 1.5rem;
+  }
+}
+

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Livraisons en attente</title>
+  <link rel="stylesheet" href="{{ url_for('importer_css', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="center-col container">
+      <h1>Livraisons en attente</h1>
+
+      {% if livraisons %}
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Commande</th>
+              <th>Client</th>
+              <th>Téléphone</th>
+              <th>Adresse</th>
+              <th>Date ajout</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for l in livraisons %}
+            <tr>
+              <td>{{ l.commande_id }}</td>
+              <td>{{ l.client }}</td>
+              <td>{{ l.numero_telephone }}</td>
+              <td>{{ l.adresse_livraison }}</td>
+              <td>{{ l.date_ajout }}</td>
+              <td class="table-action">
+                <form method="post" action="{{ url_for('completer', commande_id=l.commande_id) }}">
+                  <button class="btn" type="submit">Marquer livrée</button>
+                </form>
+                <a class="btn" href="{{ url_for('commande_detail', commande_id=l.commande_id) }}">Détails</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p>Aucune commande en attente.</p>
+      {% endif %}
+      <a href="{{ url_for('accueil') }}" class="btn">Retour à l'accueil</a>
+    </div>
+  </div>
+</body>
+</html>
