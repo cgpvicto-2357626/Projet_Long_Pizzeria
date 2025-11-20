@@ -1,10 +1,11 @@
 /* css amélioreé par chatGPT */
+
 /* =======================
    VARIABLES GLOBALES
 ======================= */
 :root {
   --bg: #f5f8ff;
-  --card: #ffffff;
+  --card: #e9eaeb;
   --muted: #f2f4f8;
   --accent: #2563eb;
   --accent-dark: #1e40af;

@@ -10,14 +10,13 @@
     <div class="center-col container">
       <div class="cart">
         <h2 class="center">Résumé de votre commande</h2>
-
         <p>Nom : {{ nom }}</p>
         <p>Téléphone : {{ numero_telephone }}</p>
         <p>Adresse : {{ adresse }}</p>
         <p>Croûte : {{ croute.nom }}</p>
         <p>Sauce : {{ sauce.nom }}</p>
-
         <p>Garnitures :</p>
+        <!-- aider par chat gpt pour ce bout de code -->
         <ul>
           {% if garnitures %}
             {% for g in garnitures %}
@@ -27,9 +26,10 @@
             <li>Aucune</li>
           {% endif %}
         </ul>
-
+        <!-- jsuqu'ici -->
         <p><strong>Notes :</strong> {{ notes or "—" }}</p>
 
+        <!-- j'ai trouve cette méthode avec chat gpt-->
         <form method="POST" action="{{ url_for('confirmer') }}">
           <input type="hidden" name="nom" value="{{ nom }}">
           <input type="hidden" name="numero_telephone" value="{{ numero_telephone }}">
@@ -40,6 +40,7 @@
           {% for gid in garnitures_ids %}
             <input type="hidden" name="garnitures_ids" value="{{ gid }}">
           {% endfor %}
+        <!-- jusqu'ici -->
 
           <div class="form-actions mt-8">
             <button class="btn" type="submit">Confirmer la commande</button>

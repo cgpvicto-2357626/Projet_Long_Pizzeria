@@ -15,17 +15,13 @@
         <h2>🧾 Informations client</h2>
         <label>Nom complet :</label>
         <input type="text" name="nom" required>
-
         <label>Téléphone :</label>
         <input type="tel" name="numero_telephone" required>
-
         <label>Adresse de livraison :</label>
         <input type="text" name="adresse" required>
-
         <hr>
-
+        
         <h2>🍕 Composition de la pizza</h2>
-
         <label>Choisir la croûte :</label>
         <select name="croute" required>
             <option value="">-- choisir --</option>
@@ -33,7 +29,6 @@
             <option value="{{ c.id }}">{{ c.nom }}</option>
             {% endfor %}
         </select>
-
         <label>Choisir la sauce :</label>
         <select name="sauce" required>
             <option value="">-- choisir --</option>
@@ -41,14 +36,12 @@
             <option value="{{ s.id }}">{{ s.nom }}</option>
             {% endfor %}
         </select>
-
         <label>Choisir les garnitures (max {{ MAX_GARNITURES }}) :</label>
         <div class="checkbox-list" id="garnitures-list">
-        {% for g in garnitures %}
+            {% for g in garnitures %}
             <label><input type="checkbox" name="garnitures" value="{{ g.id }}"> {{ g.nom }}</label>
             {% endfor %}
         </div>
-
         <label>Notes:</label>
         <textarea name="notes"></textarea>
 
